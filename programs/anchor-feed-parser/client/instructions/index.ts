@@ -1,1 +1,1 @@
-export { readResult, ReadResultAccounts } from "./readResult"
+export { readResult, ReadResultAccounts, ReadResultArgs } from "./readResult"
