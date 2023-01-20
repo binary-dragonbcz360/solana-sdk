@@ -1,8 +1,8 @@
-import 'mocha';
 import assert from 'assert';
+import 'mocha';
 
-import { createFeed, createFeeds, setupTest, TestContext } from './utils';
 import { Keypair, LAMPORTS_PER_SOL, PublicKey } from '@solana/web3.js';
+import { BN, promiseWithTimeout, sleep } from '@switchboard-xyz/common';
 import {
   AggregatorAccount,
   AggregatorPdaAccounts,
@@ -11,8 +11,7 @@ import {
   SolanaClock,
   types,
 } from '../src';
-import { promiseWithTimeout, sleep } from '@switchboard-xyz/common';
-import BN from 'bn.js';
+import { createFeed, createFeeds, setupTest, TestContext } from './utils';
 
 describe('Crank Tests', () => {
   const CRANK_SIZE = 50;
