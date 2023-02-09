@@ -13,9 +13,9 @@ export interface VrfLiteCloseActionArgs {
 }
 
 export interface VrfLiteCloseActionAccounts {
+  authority: PublicKey;
   vrfLite: PublicKey;
   permission: PublicKey;
-  authority: PublicKey;
   queue: PublicKey;
   queueAuthority: PublicKey;
   programState: PublicKey;
@@ -33,9 +33,9 @@ export function vrfLiteCloseAction(
   accounts: VrfLiteCloseActionAccounts
 ) {
   const keys: Array<AccountMeta> = [
+    { pubkey: accounts.authority, isSigner: true, isWritable: false },
     { pubkey: accounts.vrfLite, isSigner: false, isWritable: true },
     { pubkey: accounts.permission, isSigner: false, isWritable: true },
-    { pubkey: accounts.authority, isSigner: true, isWritable: false },
     { pubkey: accounts.queue, isSigner: false, isWritable: false },
     { pubkey: accounts.queueAuthority, isSigner: false, isWritable: false },
     { pubkey: accounts.programState, isSigner: false, isWritable: false },
